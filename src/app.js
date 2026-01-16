@@ -66,68 +66,73 @@ function initializeApp() {
  * Setup authentication event listeners
  */
 function setupAuthEventListeners() {
-    // Login button
-    const loginBtn = document.getElementById('loginBtn');
-    if (loginBtn) {
-        loginBtn.addEventListener('click', handleLogin);
-    }
-    
-    // Register button
-    const registerBtn = document.getElementById('registerBtn');
-    if (registerBtn) {
-        registerBtn.addEventListener('click', showRegisterModal);
-    }
-    
-    // Logout button
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', handleLogout);
-    }
-    
-    // Username input (Enter key)
-    const usernameInput = document.getElementById('usernameInput');
-    if (usernameInput) {
-        usernameInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                handleLogin();
-            }
-        });
-    }
-    
-    // Register form
-    const registerForm = document.getElementById('registerForm');
-    if (registerForm) {
-        registerForm.addEventListener('submit', handleRegister);
-    }
-    
-    // Register modal close
-    const closeRegisterModal = document.getElementById('closeRegisterModal');
-    const cancelRegister = document.getElementById('cancelRegister');
-    if (closeRegisterModal) {
-        closeRegisterModal.addEventListener('click', hideRegisterModal);
-    }
-    if (cancelRegister) {
-        cancelRegister.addEventListener('click', hideRegisterModal);
-    }
-    
-    // Quick action buttons
-    const showOverdueBtn = document.getElementById('showOverdueBtn');
-    const showDueSoonBtn = document.getElementById('showDueSoonBtn');
-    const exportDataBtn = document.getElementById('exportDataBtn');
-    const refreshTasks = document.getElementById('refreshTasks');
-    
-    if (showOverdueBtn) {
-        showOverdueBtn.addEventListener('click', showOverdueTasks);
-    }
-    if (showDueSoonBtn) {
-        showDueSoonBtn.addEventListener('click', showDueSoonTasks);
-    }
-    if (exportDataBtn) {
-        exportDataBtn.addEventListener('click', exportAppData);
-    }
-    if (refreshTasks) {
-        refreshTasks.addEventListener('click', () => app.taskView.refresh());
-    }
+  // Category filter buttons
+  const categoryButtons = document.querySelectorAll(".category-btn");
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", handleCategoryFilter);
+  });
+  // Login button
+  const loginBtn = document.getElementById("loginBtn");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", handleLogin);
+  }
+
+  // Register button
+  const registerBtn = document.getElementById("registerBtn");
+  if (registerBtn) {
+    registerBtn.addEventListener("click", showRegisterModal);
+  }
+
+  // Logout button
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", handleLogout);
+  }
+
+  // Username input (Enter key)
+  const usernameInput = document.getElementById("usernameInput");
+  if (usernameInput) {
+    usernameInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        handleLogin();
+      }
+    });
+  }
+
+  // Register form
+  const registerForm = document.getElementById("registerForm");
+  if (registerForm) {
+    registerForm.addEventListener("submit", handleRegister);
+  }
+
+  // Register modal close
+  const closeRegisterModal = document.getElementById("closeRegisterModal");
+  const cancelRegister = document.getElementById("cancelRegister");
+  if (closeRegisterModal) {
+    closeRegisterModal.addEventListener("click", hideRegisterModal);
+  }
+  if (cancelRegister) {
+    cancelRegister.addEventListener("click", hideRegisterModal);
+  }
+
+  // Quick action buttons
+  const showOverdueBtn = document.getElementById("showOverdueBtn");
+  const showDueSoonBtn = document.getElementById("showDueSoonBtn");
+  const exportDataBtn = document.getElementById("exportDataBtn");
+  const refreshTasks = document.getElementById("refreshTasks");
+
+  if (showOverdueBtn) {
+    showOverdueBtn.addEventListener("click", showOverdueTasks);
+  }
+  if (showDueSoonBtn) {
+    showDueSoonBtn.addEventListener("click", showDueSoonTasks);
+  }
+  if (exportDataBtn) {
+    exportDataBtn.addEventListener("click", exportAppData);
+  }
+  if (refreshTasks) {
+    refreshTasks.addEventListener("click", () => app.taskView.refresh());
+  }
 }
 
 /**
@@ -344,6 +349,19 @@ function showDueSoonTasks() {
     } else {
         showMessage(response.error, 'error');
     }
+}
+
+function handleCategoryFilter(event) {
+  const category = event.target.dataset.category;
+
+  // Update active button
+  document.querySelectorAll(".category-btn").forEach((btn) => {
+    btn.classList.remove("active");
+  });
+  event.target.classList.add("active");
+
+  // Minta taskView render berdasarkan kategori
+  app.taskView.filterByCategory(category);
 }
 
 /**
